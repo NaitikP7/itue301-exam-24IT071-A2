@@ -68,10 +68,10 @@ Lazy loading `DoctorPanel` with `React.lazy` + `Suspense` splits it into a separ
 ### Cache Timing Table (`GET /api/v1/doctors`)
 | Run | MISS (`X-Cache: MISS`) (ms) | HIT (`X-Cache: HIT`) (ms) |
 |---|---|---|
-| 1 | 78 | 4 |
-| 2 | 82 | 5 |
-| 3 | 74 | 3 |
-| **Average** | **78.0** | **4.0** |
+| 1 | 48.32 | 1.61 |
+| 2 | 34.25 | 1.26 |
+| 3 | 28.61 | 1.23 |
+| **Average** | **37.06** | **1.37** |
 
 Cache HITs are significantly faster because `node-cache` serves the doctor list directly from process RAM instead of executing a network round-trip and query against MongoDB.
 
