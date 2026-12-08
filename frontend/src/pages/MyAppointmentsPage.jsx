@@ -14,8 +14,8 @@ export default function MyAppointmentsPage() {
   const [error, setError] = useState('');
   const [actionError, setActionError] = useState('');
 
-  const [statusFilter, setStatusFilter] = useState('All');
-  const [typeFilter, setTypeFilter] = useState('All');
+  const [status, setStatus] = useState('All');
+  const [type, setType] = useState('All');
 
   useEffect(() => {
     let active = true;
@@ -68,10 +68,11 @@ export default function MyAppointmentsPage() {
     }
   };
 
+  // Task 2: Two combined client-side filters on already-fetched appointments
   const filteredAppointments = appointments.filter(
     (a) =>
-      (statusFilter === 'All' || a.status === statusFilter) &&
-      (typeFilter === 'All' || a.visitType === typeFilter)
+      (status === 'All' || a.status === status) &&
+      (type === 'All' || a.visitType === type)
   );
 
   return (
@@ -89,8 +90,8 @@ export default function MyAppointmentsPage() {
               <label htmlFor="statusFilter">Status</label>
               <select
                 id="statusFilter"
-                value={statusFilter}
-                onChange={(e) => setStatusFilter(e.target.value)}
+                value={status}
+                onChange={(e) => setStatus(e.target.value)}
               >
                 <option value="All">All</option>
                 {APPOINTMENT_STATUSES.map((s) => (
@@ -105,8 +106,8 @@ export default function MyAppointmentsPage() {
               <label htmlFor="typeFilter">Visit Type</label>
               <select
                 id="typeFilter"
-                value={typeFilter}
-                onChange={(e) => setTypeFilter(e.target.value)}
+                value={type}
+                onChange={(e) => setType(e.target.value)}
               >
                 <option value="All">All</option>
                 {VISIT_TYPES.map((t) => (

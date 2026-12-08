@@ -1,0 +1,46 @@
+MongoDB connected: ac-jbdsuxe-shard-00-02.cfcsu43.mongodb.net
+MediSlot backend running on port 5000
+[POST] [/api/v1/auth/register] [201] [140 ms]
+[POST] [/api/v1/auth/register] [409] [124 ms]
+[POST] [/api/v1/auth/register] [400] [85 ms]
+[POST] [/api/v1/auth/login] [401] [168 ms]
+[POST] [/api/v1/auth/login] [200] [111 ms]
+[POST] [/api/v1/auth/login] [200] [111 ms]
+[GET] [/api/v1/doctors] [200] [37 ms]
+[GET] [/api/v1/doctors] [200] [1 ms]
+[PATCH] [/api/v1/doctors/6b17c117405a041017bbf129] [403] [3 ms]
+[PATCH] [/api/v1/doctors/not-an-object-id] [400] [1 ms]
+[PATCH] [/api/v1/doctors/650000000000000000000000] [404] [40 ms]
+[PATCH] [/api/v1/doctors/6b17c117405a041017bbf129] [200] [50 ms]
+[GET] [/api/v1/doctors] [200] [24 ms]
+[POST] [/api/v1/appointments] [401] [1 ms]
+[POST] [/api/v1/appointments] [400] [38 ms]
+[REMINDER] start 2026-12-08T08:34:52.506Z | MS1796718892417638 (Dr. Kavita Mehta, 10:00)
+[POST] [/api/v1/appointments] [201] [152 ms]
+[POST] [/api/v1/appointments] [409] [158 ms]
+[GET] [/api/v1/appointments/my] [200] [216 ms]
+[PATCH] [/api/v1/appointments/6b17c12c7ef19581a93f1753/status] [400] [87 ms]
+[PATCH] [/api/v1/appointments/6b17c12c7ef19581a93f1753/status] [200] [449 ms]
+[PATCH] [/api/v1/appointments/6b17c12c7ef19581a93f1753/cancel] [400] [32 ms]
+[REMINDER] start 2026-12-08T08:34:53.628Z | MS1796718893516128 (Dr. Kavita Mehta, 11:00)
+[POST] [/api/v1/appointments] [201] [168 ms]
+[POST] [/api/v1/auth/login] [200] [189 ms]
+[PATCH] [/api/v1/appointments/6b17c12d7ef19581a93f1763/cancel] [403] [24 ms]
+[PATCH] [/api/v1/appointments/6b17c12d7ef19581a93f1763/cancel] [200] [131 ms]
+[REMINDER] start 2026-12-08T08:34:54.165Z | MS1796718894085832 (Dr. Kavita Mehta, 11:00)
+[POST] [/api/v1/appointments] [201] [185 ms]
+[GET] [/api/v1/unknown-route] [404] [2 ms]
+[POST] [/api/v1/auth/login] [200] [111 ms]
+[GET] [/api/v1/doctors] [200] [1 ms]
+[PATCH] [/api/v1/doctors/6b17c117405a041017bbf129] [200] [54 ms]
+[GET] [/api/v1/doctors] [200] [30 ms]
+[GET] [/api/v1/doctors] [200] [1 ms]
+[REMINDER] done 2026-12-08T08:34:54.508Z | MS1796718892417638
+[PATCH] [/api/v1/doctors/6b17c117405a041017bbf129] [200] [48 ms]
+[GET] [/api/v1/doctors] [200] [25 ms]
+[GET] [/api/v1/doctors] [200] [1 ms]
+[PATCH] [/api/v1/doctors/6b17c117405a041017bbf129] [200] [58 ms]
+[GET] [/api/v1/doctors] [200] [27 ms]
+[GET] [/api/v1/doctors] [200] [1 ms]
+[REMINDER] done 2026-12-08T08:34:55.642Z | MS1796718893516128
+[REMINDER] done 2026-12-08T08:34:56.177Z | MS1796718894085832
