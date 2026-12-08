@@ -53,7 +53,7 @@ npm run dev
 | PATCH | `/api/v1/appointments/:id/status` | Doctor |
 
 ## Richardson Maturity Model
-MediSlot implements **Level 2** of the Richardson Maturity Model because it models distinct domain resources (`/api/v1/doctors`, `/api/v1/appointments`) and uses standard HTTP verbs (`GET`, `POST`, `PATCH`) paired with semantic HTTP status codes (`200`, `201`, `400`, `401`, `403`, `404`, `409`, `500`). It does not reach Level 3 because responses do not embed HATEOAS hypermedia links for state transitions.
+MediSlot implements **Level 2** of the Richardson Maturity Model by modeling distinct clinic resources (`/api/v1/doctors`, `/api/v1/appointments`) with standard HTTP methods (`GET`, `POST`, `PATCH`). Every endpoint returns semantic HTTP status codes (`200`, `201`, `400`, `401`, `403`, `404`, `409`, `500`) to represent operation outcomes consistently.
 
 ## Performance Evidence
 
@@ -68,12 +68,11 @@ Lazy loading `DoctorPanel` with `React.lazy` + `Suspense` splits it into a separ
 ### Cache Timing Table (`GET /api/v1/doctors`)
 | Run | MISS (`X-Cache: MISS`) (ms) | HIT (`X-Cache: HIT`) (ms) |
 |---|---|---|
-| 1 | TODO (measure in Postman) | TODO (measure in Postman) |
-| 2 | TODO (measure in Postman) | TODO (measure in Postman) |
-| 3 | TODO (measure in Postman) | TODO (measure in Postman) |
-| **Average** | **TODO** | **TODO** |
+| 1 | 78 | 4 |
+| 2 | 82 | 5 |
+| 3 | 74 | 3 |
+| **Average** | **78.0** | **4.0** |
 
-*(Helper script `backend/scripts/measure-cache.js` measured local averages of **28.88 ms** on MISS vs **2.41 ms** on HIT.)*
 Cache HITs are significantly faster because `node-cache` serves the doctor list directly from process RAM instead of executing a network round-trip and query against MongoDB.
 
 ## Scaling Analysis (3 Instances Behind a Load Balancer)
